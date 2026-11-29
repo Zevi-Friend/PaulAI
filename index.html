@@ -1,127 +1,127 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09090f">
+  <meta name="theme-color" content="#f8f8fc">
   <meta name="description" content="Paul AI — a thoughtful AI assistant powered by Gemini.">
   <title>Paul AI — Your AI assistant</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
     :root {
-      color-scheme: dark;
-      --bg: #09090f;
-      --panel: #101018;
-      --panel-raised: #15151f;
-      --line: rgba(255,255,255,.085);
-      --text: #f5f4fb;
-      --muted: #9291a3;
-      --purple: #a78bfa;
-      --pink: #f0abfc;
-      --cyan: #7dd3fc;
+      color-scheme: light;
+      --bg: #f8f8fc;
+      --sidebar: rgba(255,255,255,.82);
+      --panel: #fff;
+      --panel-raised: #f4f2fa;
+      --line: rgba(38,33,58,.1);
+      --text: #201d2b;
+      --muted: #737181;
+      --soft: #9997a5;
+      --purple: #7956d8;
+      --purple-soft: rgba(132,101,220,.1);
+      --pink: #c65acb;
+      --cyan: #388fac;
+      --shadow: 0 16px 48px rgba(37,25,74,.08);
       font-family: 'DM Sans', sans-serif;
     }
-
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #09090f;
+      --sidebar: rgba(12,12,19,.88);
+      --panel: #101018;
+      --panel-raised: #191824;
+      --line: rgba(255,255,255,.09);
+      --text: #f5f4fb;
+      --muted: #aaa8b8;
+      --soft: #777585;
+      --purple: #b19aff;
+      --purple-soft: rgba(167,139,250,.1);
+      --pink: #f0abfc;
+      --cyan: #7dd3fc;
+      --shadow: 0 16px 48px rgba(0,0,0,.24);
+    }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      min-height: 100vh;
-      color: var(--text);
-      background:
-        radial-gradient(ellipse at 63% -20%, rgba(119,80,219,.18), transparent 42%),
-        radial-gradient(ellipse at 5% 90%, rgba(56,107,180,.08), transparent 35%),
-        var(--bg);
+      margin: 0; min-height: 100vh; color: var(--text);
+      background: radial-gradient(ellipse at 63% -20%, rgba(147,119,224,.13), transparent 42%),
+                  radial-gradient(ellipse at 5% 90%, rgba(74,137,174,.07), transparent 35%), var(--bg);
+      transition: background .2s, color .2s;
     }
     button, textarea { font: inherit; }
     button { color: inherit; }
-    .app { display: flex; min-height: 100vh; }
-    .sidebar {
-      width: 258px;
-      flex: 0 0 258px;
-      display: flex;
-      flex-direction: column;
-      padding: 22px 15px 16px;
-      border-right: 1px solid var(--line);
-      background: rgba(12,12,19,.78);
-    }
-    .brand { display:flex; align-items:center; gap:11px; padding: 2px 9px 27px; }
-    .brand-mark, .avatar {
-      display:grid; place-items:center; flex:0 0 auto;
-      background: linear-gradient(140deg, #a78bfa, #ec8cf5 55%, #78d5ed);
-      color:#171321;
-      box-shadow: 0 0 25px rgba(167,139,250,.25);
-    }
-    .brand-mark { width:35px; height:35px; border-radius:12px; }
-    .brand-name { font: 800 17px 'Manrope', sans-serif; letter-spacing:-.6px; }
-    .brand-name span { color:#bba5ff; }
-    .new-chat {
-      display:flex; align-items:center; justify-content:center; gap:9px;
-      width:100%; padding:11px 12px; border-radius:12px;
-      border:1px solid rgba(193,173,255,.22); background:rgba(167,139,250,.09);
-      font-size:13px; font-weight:600; cursor:pointer; transition:.2s;
-    }
-    .new-chat:hover { background:rgba(167,139,250,.16); border-color:rgba(193,173,255,.42); }
-    .side-label { margin:28px 10px 10px; color:#777687; font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; }
+    .app { display:flex; min-height:100vh; }
+    .sidebar { width:258px; flex:0 0 258px; display:flex; flex-direction:column; padding:22px 15px 16px; border-right:1px solid var(--line); background:var(--sidebar); }
+    .brand { display:flex; align-items:center; gap:11px; padding:2px 9px 27px; }
+    .brand-mark, .avatar, .orb-logo { display:block; object-fit:cover; flex:0 0 auto; }
+    .brand-mark { width:35px; height:35px; border-radius:12px; box-shadow:0 5px 16px rgba(87,58,150,.16); }
+    .brand-name { font:800 17px 'Manrope',sans-serif; letter-spacing:-.6px; }
+    .brand-name span { color:var(--purple); }
+    .new-chat { display:flex; align-items:center; justify-content:center; gap:9px; width:100%; padding:11px 12px; border-radius:12px; border:1px solid rgba(126,91,204,.24); background:var(--purple-soft); font-size:13px; font-weight:600; cursor:pointer; transition:.2s; }
+    .new-chat:hover { background:rgba(132,101,220,.16); border-color:rgba(126,91,204,.42); }
+    .side-label { margin:28px 10px 10px; color:var(--soft); font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; }
     .side-note { display:flex; gap:10px; align-items:flex-start; margin:0 7px; padding:12px 10px; border:1px solid var(--line); border-radius:12px; color:var(--muted); font-size:11px; line-height:1.55; }
-    .side-note svg { flex:0 0 auto; color:#b9a2ff; margin-top:1px; }
-    .sidebar-bottom { margin-top:auto; padding:14px 10px 0; border-top:1px solid var(--line); color:#777687; font-size:11px; line-height:1.6; }
-    .sidebar-bottom strong { color:#c7c5d2; font-weight:600; }
+    .side-note svg { flex:0 0 auto; color:var(--purple); margin-top:1px; }
+    .sidebar-bottom { margin-top:auto; padding:14px 10px 0; border-top:1px solid var(--line); color:var(--soft); font-size:11px; line-height:1.6; }
+    .sidebar-bottom strong { color:var(--text); font-weight:600; }
     .main { display:flex; flex:1; min-width:0; flex-direction:column; min-height:100vh; }
-    .topbar { height:68px; display:flex; align-items:center; justify-content:space-between; padding:0 clamp(18px,4vw,56px); border-bottom:1px solid var(--line); background:rgba(9,9,15,.42); backdrop-filter:blur(16px); }
-    .model { display:flex; align-items:center; gap:9px; color:#d5d3df; font-size:12px; font-weight:600; }
-    .model-dot { width:7px; height:7px; border-radius:50%; background:#8de1ba; box-shadow:0 0 10px rgba(141,225,186,.7); }
-    .model-label { color:#777687; font-weight:400; }
-    .top-actions { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:12px; }
+    .topbar { height:68px; display:flex; align-items:center; justify-content:space-between; padding:0 clamp(18px,4vw,56px); border-bottom:1px solid var(--line); background:color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter:blur(16px); }
+    .model { display:flex; align-items:center; gap:9px; color:var(--text); font-size:12px; font-weight:600; }
+    .model-dot { width:7px; height:7px; border-radius:50%; background:#40b982; box-shadow:0 0 10px rgba(64,185,130,.45); }
+    .model-label { color:var(--soft); font-weight:400; }
+    .top-actions { display:flex; align-items:center; gap:9px; color:var(--muted); font-size:12px; }
     .secure { display:flex; align-items:center; gap:6px; padding:7px 10px; border:1px solid var(--line); border-radius:20px; }
+    .theme-toggle { display:grid; place-items:center; width:36px; height:36px; border:1px solid var(--line); border-radius:12px; background:var(--panel); cursor:pointer; transition:.2s; }
+    .theme-toggle:hover { border-color:var(--purple); color:var(--purple); }
     .content { width:min(820px,100%); margin:0 auto; padding:35px 24px 12px; display:flex; flex:1; flex-direction:column; }
     .welcome { margin:auto 0; padding:10px 0 26px; text-align:center; animation:rise .6s ease both; }
     .orb-wrap { display:grid; place-items:center; height:98px; margin-bottom:22px; }
-    .orb {
-      position:relative; width:70px; height:70px; border-radius:24px; display:grid; place-items:center;
-      background:linear-gradient(145deg, rgba(167,139,250,.25), rgba(240,171,252,.12));
-      border:1px solid rgba(203,183,255,.3); box-shadow:0 0 65px rgba(143,102,255,.2), inset 0 0 26px rgba(255,255,255,.05);
-      transform:rotate(-8deg);
-    }
-    .orb::before,.orb::after { content:''; position:absolute; border:1px solid rgba(190,166,255,.18); border-radius:50%; inset:-11px; }
-    .orb::after { inset:-22px; border-color:rgba(190,166,255,.09); }
-    .welcome-eyebrow { color:#b6a0fa; font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; }
+    .orb { position:relative; width:78px; height:78px; border-radius:26px; display:grid; place-items:center; background:linear-gradient(145deg,rgba(167,139,250,.12),rgba(240,171,252,.08)); border:1px solid rgba(150,120,207,.2); box-shadow:0 0 55px rgba(143,102,255,.13),inset 0 0 26px rgba(255,255,255,.2); transform:rotate(-7deg); }
+    .orb-logo { width:54px; height:54px; border-radius:17px; transform:rotate(7deg); }
+    .orb::before,.orb::after { content:''; position:absolute; border:1px solid rgba(150,120,207,.18); border-radius:50%; inset:-11px; }
+    .orb::after { inset:-22px; border-color:rgba(150,120,207,.1); }
+    .welcome-eyebrow { color:var(--purple); font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; }
     h1 { margin:11px 0 10px; font:700 clamp(29px,5vw,43px)/1.16 'Manrope',sans-serif; letter-spacing:-1.8px; }
-    h1 .gradient { color:transparent; background:linear-gradient(90deg,#c4b5fd,#f0abfc 58%,#8bdcf2); background-clip:text; -webkit-background-clip:text; }
+    h1 .gradient { color:transparent; background:linear-gradient(90deg,#8b6bdd,#cc72cc 58%,#4a9eb6); background-clip:text; -webkit-background-clip:text; }
+    html[data-theme="dark"] h1 .gradient { background-image:linear-gradient(90deg,#c4b5fd,#f0abfc 58%,#8bdcf2); }
     .welcome-copy { max-width:440px; margin:0 auto; color:var(--muted); font-size:14px; line-height:1.65; }
     .suggestions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; max-width:570px; margin:30px auto 0; text-align:left; }
-    .suggestion {
-      min-height:68px; padding:13px 15px; border:1px solid var(--line); border-radius:14px;
-      background:rgba(255,255,255,.025); color:#d7d5e0; text-align:left; cursor:pointer; transition:.2s;
-    }
-    .suggestion:hover { border-color:rgba(189,164,255,.35); background:rgba(167,139,250,.07); transform:translateY(-2px); }
+    .suggestion { min-height:68px; padding:13px 15px; border:1px solid var(--line); border-radius:14px; background:color-mix(in srgb,var(--panel) 86%,transparent); color:var(--text); text-align:left; cursor:pointer; transition:.2s; }
+    .suggestion:hover { border-color:rgba(142,105,218,.4); background:var(--purple-soft); transform:translateY(-2px); }
     .suggestion strong { display:block; margin-bottom:4px; font-size:12px; font-weight:600; }
-    .suggestion span { color:#898797; font-size:11px; }
+    .suggestion span { color:var(--muted); font-size:11px; }
     .conversation { display:none; flex-direction:column; gap:25px; padding:14px 0 28px; }
     .conversation.active { display:flex; }
     .message { display:flex; align-items:flex-start; gap:13px; animation:rise .28s ease both; }
-    .avatar { width:30px; height:30px; border-radius:11px; }
-    .avatar.user { background:#252432; color:#d5d2e1; box-shadow:none; }
+    .avatar { width:32px; height:32px; border-radius:11px; border:1px solid var(--line); }
+    .avatar.user { display:grid; place-items:center; background:var(--panel-raised); color:var(--muted); box-shadow:none; }
     .message-body { min-width:0; flex:1; }
-    .message-name { margin:2px 0 7px; color:#aaa8b8; font-size:11px; font-weight:600; }
-    .message-text { color:#e7e5ee; font-size:14px; line-height:1.75; white-space:pre-wrap; overflow-wrap:anywhere; }
-    .message-text.error { color:#ffaaa9; }
+    .message-name { margin:2px 0 7px; color:var(--muted); font-size:11px; font-weight:600; }
+    .message-text { color:var(--text); font-size:14px; line-height:1.75; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .message-text.error { color:#d94242; }
+    html[data-theme="dark"] .message-text.error { color:#ffaaa9; }
+    .answer-copy { color:var(--text); font-size:14px; line-height:1.75; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .code-card { overflow:hidden; margin:13px 0 4px; border:1px solid var(--line); border-radius:14px; background:var(--panel); box-shadow:var(--shadow); }
+    .code-toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:42px; padding:7px 10px 7px 14px; border-bottom:1px solid var(--line); background:var(--panel-raised); }
+    .code-language { color:var(--muted); font-size:11px; font-weight:600; text-transform:lowercase; }
+    .code-actions { display:flex; gap:7px; }
+    .code-action { display:flex; align-items:center; gap:6px; padding:6px 9px; border:1px solid var(--line); border-radius:8px; background:var(--panel); color:var(--muted); font-size:11px; cursor:pointer; }
+    .code-action:hover { color:var(--purple); border-color:var(--purple); }
+    .code-card pre { max-height:430px; overflow:auto; margin:0; padding:15px; color:var(--text); font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace; tab-size:2; }
     .typing { display:flex; align-items:center; gap:5px; height:25px; }
-    .typing i { width:6px; height:6px; border-radius:50%; background:#b9a6ff; animation:pulse 1s infinite ease-in-out; }
+    .typing i { width:6px; height:6px; border-radius:50%; background:var(--purple); animation:pulse 1s infinite ease-in-out; }
     .typing i:nth-child(2) { animation-delay:.15s; }.typing i:nth-child(3) { animation-delay:.3s; }
-    .composer-wrap { position:sticky; bottom:0; margin-top:auto; padding:16px 0 8px; background:linear-gradient(transparent, var(--bg) 18%); }
-    .composer { display:flex; align-items:flex-end; gap:10px; padding:12px 12px 12px 17px; border:1px solid rgba(194,178,239,.2); border-radius:19px; background:rgba(20,19,29,.92); box-shadow:0 14px 50px rgba(0,0,0,.26),0 0 0 4px rgba(167,139,250,.025); transition:.2s; }
-    .composer:focus-within { border-color:rgba(185,158,255,.5); box-shadow:0 0 0 4px rgba(167,139,250,.07),0 14px 50px rgba(0,0,0,.26); }
+    .composer-wrap { position:sticky; bottom:0; margin-top:auto; padding:16px 0 8px; background:linear-gradient(transparent,var(--bg) 18%); }
+    .composer { display:flex; align-items:flex-end; gap:10px; padding:12px 12px 12px 17px; border:1px solid rgba(144,120,191,.23); border-radius:19px; background:var(--panel); box-shadow:var(--shadow),0 0 0 4px rgba(167,139,250,.025); transition:.2s; }
+    .composer:focus-within { border-color:rgba(133,99,211,.55); box-shadow:0 0 0 4px rgba(167,139,250,.08),var(--shadow); }
     textarea { flex:1; width:100%; min-height:27px; max-height:160px; resize:none; padding:4px 0; border:0; outline:0; background:transparent; color:var(--text); font-size:14px; line-height:1.5; }
-    textarea::placeholder { color:#777585; }
-    .send {
-      display:grid; place-items:center; width:38px; height:38px; flex:0 0 auto; border:0; border-radius:12px;
-      background:linear-gradient(135deg,#b79cff,#e39af0); color:#211932; cursor:pointer; transition:.2s;
-    }
-    .send:hover:not(:disabled) { transform:translateY(-1px); box-shadow:0 5px 18px rgba(192,147,255,.3); }
+    textarea::placeholder { color:var(--soft); }
+    .send { display:grid; place-items:center; width:38px; height:38px; flex:0 0 auto; border:0; border-radius:12px; background:linear-gradient(135deg,#a991ed,#df9bdc); color:#211932; cursor:pointer; transition:.2s; }
+    .send:hover:not(:disabled) { transform:translateY(-1px); box-shadow:0 5px 18px rgba(151,115,214,.3); }
     .send:disabled { opacity:.45; cursor:not-allowed; }
-    .hint { margin:10px 0 0; text-align:center; color:#666574; font-size:10px; }
-    .footer { padding:8px 0 13px; text-align:center; color:#5f5e6d; font-size:10px; }
+    .hint { margin:10px 0 0; text-align:center; color:var(--soft); font-size:10px; }
+    .footer { padding:8px 0 13px; text-align:center; color:var(--soft); font-size:10px; }
     .mobile-brand { display:none; }
     @keyframes pulse { 0%,60%,100% { opacity:.35; transform:translateY(0); } 30% { opacity:1; transform:translateY(-4px); } }
     @keyframes rise { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
@@ -136,12 +136,13 @@
       .content { padding:20px 16px 8px; }
       .welcome { padding:5px 0 20px; }
       .orb-wrap { height:82px; margin-bottom:16px; }
-      .orb { width:60px; height:60px; border-radius:21px; }
+      .orb { width:68px; height:68px; border-radius:23px; }
+      .orb-logo { width:48px; height:48px; border-radius:15px; }
       .suggestions { gap:8px; margin-top:23px; }
       .suggestion { min-height:70px; padding:11px; }
       .suggestion span { line-height:1.4; }
       .message { gap:10px; }
-      .message-text { font-size:13px; }
+      .answer-copy,.message-text { font-size:13px; }
       .composer-wrap { padding-top:13px; }
     }
     @media(max-width:390px) { .suggestions { grid-template-columns:1fr; } }
@@ -151,26 +152,26 @@
 <body>
   <div class="app">
     <aside class="sidebar" aria-label="Sidebar">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M12 2.8 13.9 9l6.3 2-6.3 2-1.9 6.2L10 13l-6.2-2L10 9l2-6.2Z" fill="currentColor"/><path d="m19 15 .9 2.4 2.3.8-2.3.8L19 21.5l-.8-2.5-2.4-.8 2.4-.8L19 15Z" fill="currentColor" opacity=".7"/></svg></div>
-        <div class="brand-name">Paul<span>AI</span></div>
-      </div>
+      <div class="brand"><img class="brand-mark" src="https://raw.githubusercontent.com/Zevi-Friend/PaulAI/main/Designer%20(1).png" alt="Paul AI logo"><div class="brand-name">Paul<span>AI</span></div></div>
       <button class="new-chat" id="newChat" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>New conversation</button>
       <div class="side-label">Your assistant</div>
       <div class="side-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 19 6v5c0 4.5-3 7.7-7 10-4-2.3-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span>Ask questions, brainstorm ideas, or get help with something you're working on.</span></div>
-      <div class="sidebar-bottom"><strong>Paul AI</strong><br>Powered by Gemini<br><span style="color:#555462">Your conversations stay in this browser session.</span></div>
+      <div class="sidebar-bottom"><strong>Paul AI</strong><br>Powered by Gemini<br><span>Your conversations stay in this browser session.</span></div>
     </aside>
 
     <main class="main">
       <header class="topbar">
-        <div class="mobile-brand"><div class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2.8 13.9 9l6.3 2-6.3 2-1.9 6.2L10 13l-6.2-2L10 9l2-6.2Z" fill="currentColor"/></svg></div>Paul AI</div>
+        <div class="mobile-brand"><img class="brand-mark" src="https://raw.githubusercontent.com/Zevi-Friend/PaulAI/main/Designer%20(1).png" alt="">Paul AI</div>
         <div class="model"><span class="model-dot"></span> Gemini <span class="model-label">· AI assistant</span></div>
-        <div class="top-actions"><div class="secure"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg><span>Private connection</span></div></div>
+        <div class="top-actions">
+          <div class="secure"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg><span>Private connection</span></div>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><svg id="themeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42m0-12.72-1.42 1.42m-9.88 9.88-1.42 1.42"/><circle cx="12" cy="12" r="4"/></svg></button>
+        </div>
       </header>
 
       <section class="content" aria-label="Chat">
         <div class="welcome" id="welcome">
-          <div class="orb-wrap"><div class="orb" aria-hidden="true"><svg width="33" height="33" viewBox="0 0 24 24" fill="none"><path d="M12 2.8 13.9 9l6.3 2-6.3 2-1.9 6.2L10 13l-6.2-2L10 9l2-6.2Z" fill="#ddcfff"/><path d="m19 15 .9 2.4 2.3.8-2.3.8L19 21.5l-.8-2.5-2.4-.8 2.4-.8L19 15Z" fill="#a78bfa"/></svg></div></div>
+          <div class="orb-wrap"><div class="orb"><img class="orb-logo" src="https://raw.githubusercontent.com/Zevi-Friend/PaulAI/main/Designer%20(1).png" alt="Paul AI"></div></div>
           <div class="welcome-eyebrow">A little intelligence, a lot of possibility</div>
           <h1>What can I help<br class="mobile-break"> <span class="gradient">you with?</span></h1>
           <p class="welcome-copy">Ask anything, explore an idea, or get a hand with your next big thing. Let's make it happen.</p>
@@ -181,15 +182,11 @@
             <button class="suggestion" type="button" data-prompt="What are some useful things you can help me with? Give me a few examples."><strong>🚀 Show me what you can do</strong><span>Find your new favorite use case</span></button>
           </div>
         </div>
-
         <div class="conversation" id="conversation" aria-live="polite"></div>
-
         <div class="composer-wrap">
           <form class="composer" id="form">
             <textarea id="prompt" rows="1" placeholder="Message Paul AI..." aria-label="Write a message" maxlength="10000"></textarea>
-            <button class="send" id="send" type="submit" aria-label="Send message">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 14-7-4 14-3-6-7-1Z"/><path d="m12 13 7-8"/></svg>
-            </button>
+            <button class="send" id="send" type="submit" aria-label="Send message"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 14-7-4 14-3-6-7-1Z"/><path d="m12 13 7-8"/></svg></button>
           </form>
           <p class="hint">AI can make mistakes. Check important information.</p>
           <div class="footer">Made for curious minds · Paul AI</div>
@@ -200,48 +197,145 @@
 
   <script>
     const WORKER_URL = "https://autumn-dawn-116a.mirs212.workers.dev/";
+    const LOGO_URL = "https://raw.githubusercontent.com/Zevi-Friend/PaulAI/main/Designer%20(1).png";
     const form = document.getElementById("form");
     const promptInput = document.getElementById("prompt");
     const sendButton = document.getElementById("send");
     const welcome = document.getElementById("welcome");
     const conversation = document.getElementById("conversation");
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+
+    function setTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      const dark = theme === "dark";
+      themeToggle.setAttribute("aria-label", `Switch to ${dark ? "light" : "dark"} mode`);
+      themeToggle.title = `Switch to ${dark ? "light" : "dark"} mode`;
+      themeIcon.innerHTML = dark
+        ? '<path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/>'
+        : '<path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42m0-12.72-1.42 1.42m-9.88 9.88-1.42 1.42"/><circle cx="12" cy="12" r="4"/>';
+      document.querySelector('meta[name="theme-color"]').content = dark ? "#09090f" : "#f8f8fc";
+      try { localStorage.setItem("paulai-theme", theme); } catch {}
+    }
+    try { setTheme(localStorage.getItem("paulai-theme") || "light"); } catch { setTheme("light"); }
+    themeToggle.addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+
+    function makeLogo(className = "avatar") {
+      const img = document.createElement("img");
+      img.className = className;
+      img.src = LOGO_URL;
+      img.alt = "";
+      img.setAttribute("aria-hidden", "true");
+      return img;
+    }
 
     function addMessage(role, text, isError = false) {
       const message = document.createElement("article");
       message.className = "message";
-
-      const avatar = document.createElement("div");
-      avatar.className = role === "user" ? "avatar user" : "avatar";
-      avatar.setAttribute("aria-hidden", "true");
-      avatar.innerHTML = role === "user"
-        ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>'
-        : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 2.8 13.9 9l6.3 2-6.3 2-1.9 6.2L10 13l-6.2-2L10 9l2-6.2Z" fill="currentColor"/></svg>';
-
+      const avatar = role === "user" ? document.createElement("div") : makeLogo();
+      if (role === "user") {
+        avatar.className = "avatar user";
+        avatar.setAttribute("aria-hidden", "true");
+        avatar.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
+      }
       const body = document.createElement("div");
       body.className = "message-body";
       const name = document.createElement("div");
       name.className = "message-name";
       name.textContent = role === "user" ? "You" : "Paul AI";
-      const content = document.createElement("div");
-      content.className = `message-text${isError ? " error" : ""}`;
-      content.textContent = text;
-      body.append(name, content);
+      body.append(name);
+      if (role === "assistant" && !isError) {
+        renderAssistantText(body, text);
+      } else {
+        const content = document.createElement("div");
+        content.className = `message-text${isError ? " error" : ""}`;
+        content.textContent = text;
+        body.append(content);
+      }
       message.append(avatar, body);
       conversation.append(message);
-      return content;
+      return message;
+    }
+
+    function renderAssistantText(container, text) {
+      const fencePattern = /```([^\n`]*)\n([\s\S]*?)```/g;
+      let cursor = 0;
+      let match;
+      while ((match = fencePattern.exec(text)) !== null) {
+        if (match.index > cursor) appendAnswerText(container, text.slice(cursor, match.index));
+        appendCodeBlock(container, match[2].replace(/\n$/, ""), match[1].trim());
+        cursor = fencePattern.lastIndex;
+      }
+      if (cursor < text.length) appendAnswerText(container, text.slice(cursor));
+    }
+
+    function appendAnswerText(container, text) {
+      if (!text.trim()) return;
+      const paragraph = document.createElement("div");
+      paragraph.className = "answer-copy";
+      paragraph.textContent = text.trim();
+      container.append(paragraph);
+    }
+
+    function appendCodeBlock(container, code, language) {
+      const card = document.createElement("section");
+      card.className = "code-card";
+      const toolbar = document.createElement("div");
+      toolbar.className = "code-toolbar";
+      const label = document.createElement("span");
+      label.className = "code-language";
+      label.textContent = language || "code";
+      const actions = document.createElement("div");
+      actions.className = "code-actions";
+      const copyButton = document.createElement("button");
+      copyButton.className = "code-action";
+      copyButton.type = "button";
+      copyButton.textContent = "Copy";
+      copyButton.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(code);
+          copyButton.textContent = "Copied";
+          setTimeout(() => { copyButton.textContent = "Copy"; }, 1400);
+        } catch { copyButton.textContent = "Copy unavailable"; }
+      });
+      actions.append(copyButton);
+      if (/^(html?|xhtml)$/i.test(language)) {
+        const downloadButton = document.createElement("button");
+        downloadButton.className = "code-action";
+        downloadButton.type = "button";
+        downloadButton.textContent = "Download HTML";
+        downloadButton.addEventListener("click", () => downloadHtml(code));
+        actions.append(downloadButton);
+      }
+      toolbar.append(label, actions);
+      const pre = document.createElement("pre");
+      const codeElement = document.createElement("code");
+      codeElement.textContent = code;
+      pre.append(codeElement);
+      card.append(toolbar, pre);
+      container.append(card);
+    }
+
+    function downloadHtml(code) {
+      const blob = new Blob([code], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "index.html";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
     }
 
     function addTyping() {
       const message = document.createElement("article");
       message.className = "message";
       message.id = "typingMessage";
-      const avatar = document.createElement("div");
-      avatar.className = "avatar";
-      avatar.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 2.8 13.9 9l6.3 2-6.3 2-1.9 6.2L10 13l-6.2-2L10 9l2-6.2Z" fill="currentColor"/></svg>';
       const body = document.createElement("div");
       body.className = "message-body";
       body.innerHTML = '<div class="message-name">Paul AI</div><div class="typing" aria-label="Paul AI is thinking"><i></i><i></i><i></i></div>';
-      message.append(avatar, body);
+      message.append(makeLogo(), body);
       conversation.append(message);
       return message;
     }
@@ -257,7 +351,6 @@
       sendButton.disabled = true;
       const typing = addTyping();
       conversation.scrollIntoView({ behavior: "smooth", block: "end" });
-
       try {
         const response = await fetch(WORKER_URL, {
           method: "POST",
@@ -266,14 +359,10 @@
         });
         const data = await response.json();
         typing.remove();
-
         if (!response.ok) {
           addMessage("assistant", data.error?.message || data.error || "The request could not be completed. Please try again.", true);
         } else {
-          const answer = data.candidates?.[0]?.content?.parts
-            ?.map(part => part.text || "")
-            .filter(Boolean)
-            .join("\n") || "I didn't receive a text response. Please try again.";
+          const answer = data.candidates?.[0]?.content?.parts?.map(part => part.text || "").filter(Boolean).join("\n") || "I didn't receive a text response. Please try again.";
           addMessage("assistant", answer);
         }
       } catch (error) {
@@ -286,27 +375,15 @@
       }
     }
 
-    form.addEventListener("submit", event => {
-      event.preventDefault();
-      sendPrompt(promptInput.value);
-    });
-
+    form.addEventListener("submit", event => { event.preventDefault(); sendPrompt(promptInput.value); });
     promptInput.addEventListener("input", () => {
       promptInput.style.height = "auto";
       promptInput.style.height = `${Math.min(promptInput.scrollHeight, 160)}px`;
     });
-
     promptInput.addEventListener("keydown", event => {
-      if (event.key === "Enter" && !event.shiftKey) {
-        event.preventDefault();
-        form.requestSubmit();
-      }
+      if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); form.requestSubmit(); }
     });
-
-    document.querySelectorAll(".suggestion").forEach(button => {
-      button.addEventListener("click", () => sendPrompt(button.dataset.prompt));
-    });
-
+    document.querySelectorAll(".suggestion").forEach(button => button.addEventListener("click", () => sendPrompt(button.dataset.prompt)));
     document.getElementById("newChat").addEventListener("click", () => {
       conversation.replaceChildren();
       conversation.classList.remove("active");
