@@ -101,7 +101,18 @@
     .message-text { color:var(--text); font-size:14px; line-height:1.75; white-space:pre-wrap; overflow-wrap:anywhere; }
     .message-text.error { color:#d94242; }
     html[data-theme="dark"] .message-text.error { color:#ffaaa9; }
-    .answer-copy { color:var(--text); font-size:14px; line-height:1.75; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .answer-copy { color:var(--text); font-size:14px; line-height:1.75; overflow-wrap:anywhere; }
+    .answer-copy p { margin:0 0 12px; }
+    .answer-copy p:last-child { margin-bottom:0; }
+    .answer-copy h2,.answer-copy h3,.answer-copy h4 { margin:17px 0 7px; color:var(--text); font-family:'Manrope',sans-serif; line-height:1.35; }
+    .answer-copy h2 { font-size:18px; }.answer-copy h3 { font-size:16px; }.answer-copy h4 { font-size:14px; }
+    .answer-copy ul,.answer-copy ol { margin:5px 0 13px; padding-left:23px; }
+    .answer-copy li { margin:4px 0; padding-left:3px; }
+    .answer-copy li::marker { color:var(--purple); }
+    .answer-copy strong { font-weight:700; }
+    .answer-copy em { color:var(--muted); }
+    .answer-copy code:not(pre code) { padding:2px 5px; border:1px solid var(--line); border-radius:5px; background:var(--panel-raised); font: .9em ui-monospace,SFMono-Regular,Consolas,monospace; }
+    .answer-copy blockquote { margin:9px 0; padding:4px 0 4px 13px; border-left:3px solid var(--purple); color:var(--muted); }
     .code-card { overflow:hidden; margin:13px 0 4px; border:1px solid var(--line); border-radius:14px; background:var(--panel); box-shadow:var(--shadow); }
     .code-toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:42px; padding:7px 10px 7px 14px; border-bottom:1px solid var(--line); background:var(--panel-raised); }
     .code-language { color:var(--muted); font-size:11px; font-weight:600; text-transform:lowercase; }
@@ -262,19 +273,97 @@
       let cursor = 0;
       let match;
       while ((match = fencePattern.exec(text)) !== null) {
-        if (match.index > cursor) appendAnswerText(container, text.slice(cursor, match.index));
+        if (match.index > cursor) appendMarkdown(container, text.slice(cursor, match.index));
         appendCodeBlock(container, match[2].replace(/\n$/, ""), match[1].trim());
         cursor = fencePattern.lastIndex;
       }
-      if (cursor < text.length) appendAnswerText(container, text.slice(cursor));
+      if (cursor < text.length) appendMarkdown(container, text.slice(cursor));
     }
 
-    function appendAnswerText(container, text) {
-      if (!text.trim()) return;
-      const paragraph = document.createElement("div");
-      paragraph.className = "answer-copy";
-      paragraph.textContent = text.trim();
-      container.append(paragraph);
+    function appendMarkdown(container, source) {
+      const lines = source.replace(/\r/g, "").split("\n");
+      let index = 0;
+      while (index < lines.length) {
+        const line = lines[index];
+        if (!line.trim()) { index++; continue; }
+
+        const heading = line.match(/^\s{0,3}(#{1,4})\s+(.+?)\s*#*\s*$/);
+        if (heading) {
+          const element = document.createElement(`h${Math.min(heading[1].length + 1, 4)}`);
+          appendInlineMarkdown(element, heading[2]);
+          element.className = "answer-copy";
+          container.append(element);
+          index++;
+          continue;
+        }
+
+        const unordered = line.match(/^\s*[-*+]\s+(.+)$/);
+        const ordered = line.match(/^\s*\d+[.)]\s+(.+)$/);
+        if (unordered || ordered) {
+          const list = document.createElement(ordered ? "ol" : "ul");
+          while (index < lines.length) {
+            const item = lines[index].match(ordered ? /^\s*\d+[.)]\s+(.+)$/ : /^\s*[-*+]\s+(.+)$/);
+            if (!item) break;
+            const li = document.createElement("li");
+            appendInlineMarkdown(li, item[1]);
+            list.append(li);
+            index++;
+          }
+          list.className = "answer-copy";
+          container.append(list);
+          continue;
+        }
+
+        if (/^\s*>\s?/.test(line)) {
+          const quote = document.createElement("blockquote");
+          while (index < lines.length && /^\s*>\s?/.test(lines[index])) {
+            if (quote.childNodes.length) quote.append(document.createElement("br"));
+            appendInlineMarkdown(quote, lines[index].replace(/^\s*>\s?/, ""));
+            index++;
+          }
+          quote.className = "answer-copy";
+          container.append(quote);
+          continue;
+        }
+
+        const paragraphLines = [];
+        while (index < lines.length && lines[index].trim() &&
+          !/^\s{0,3}#{1,4}\s+/.test(lines[index]) &&
+          !/^\s*[-*+]\s+/.test(lines[index]) &&
+          !/^\s*\d+[.)]\s+/.test(lines[index]) &&
+          !/^\s*>\s?/.test(lines[index])) {
+          paragraphLines.push(lines[index].trim());
+          index++;
+        }
+        const paragraph = document.createElement("p");
+        appendInlineMarkdown(paragraph, paragraphLines.join(" "));
+        paragraph.className = "answer-copy";
+        container.append(paragraph);
+      }
+    }
+
+    function appendInlineMarkdown(parent, text) {
+      const tokenPattern = /(\*\*[^*]+\*\*|__[^_]+__|`[^`]+`|\*[^*\n]+\*|_[^_\n]+_)/g;
+      let cursor = 0;
+      let token;
+      while ((token = tokenPattern.exec(text)) !== null) {
+        if (token.index > cursor) parent.append(document.createTextNode(text.slice(cursor, token.index)));
+        const value = token[0];
+        let element;
+        if (value.startsWith("**") || value.startsWith("__")) {
+          element = document.createElement("strong");
+          element.textContent = value.slice(2, -2);
+        } else if (value.startsWith("`")) {
+          element = document.createElement("code");
+          element.textContent = value.slice(1, -1);
+        } else {
+          element = document.createElement("em");
+          element.textContent = value.slice(1, -1);
+        }
+        parent.append(element);
+        cursor = tokenPattern.lastIndex;
+      }
+      if (cursor < text.length) parent.append(document.createTextNode(text.slice(cursor)));
     }
 
     function appendCodeBlock(container, code, language) {
@@ -299,7 +388,8 @@
         } catch { copyButton.textContent = "Copy unavailable"; }
       });
       actions.append(copyButton);
-      if (/^(html?|xhtml)$/i.test(language)) {
+      const isHtml = /^(html?|xhtml)$/i.test(language) || /^\s*(<!doctype\s+html|<html\b)/i.test(code);
+      if (isHtml) {
         const downloadButton = document.createElement("button");
         downloadButton.className = "code-action";
         downloadButton.type = "button";
