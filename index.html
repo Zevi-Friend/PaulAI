@@ -9,120 +9,48 @@
   <title>Paul AI — Your assistant</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
-    :root{color-scheme:light;--bg:#f6f8fb;--sidebar:rgba(255,255,255,.92);--panel:#fff;--raised:#eef2f6;--line:#e1e6ed;--text:#202b39;--muted:#687789;--soft:#8d99a8;--accent:#2878a8;--accent-hover:#1f668f;--accent-soft:#edf5fa;--shadow:0 18px 55px rgba(36,54,70,.10);--error:#b42318}
-    html[data-theme="dark"]{color-scheme:dark;--bg:#111820;--sidebar:#131c26;--panel:#18232e;--raised:#202e3a;--line:#2b3a47;--text:#edf3f7;--muted:#b0bec9;--soft:#8999a7;--accent:#79b9dc;--accent-hover:#9acceb;--accent-soft:#1a2d39;--shadow:0 18px 55px rgba(0,0,0,.28);--error:#ff8f83}
+    :root{color-scheme:light;--bg:#f6f8fb;--sidebar:rgba(255,255,255,.92);--panel:#fff;--raised:#eef2f6;--line:#e1e6ed;--text:#202b39;--muted:#687789;--soft:#8d99a8;--accent:#2878a8;--accent-hover:#1f668f;--accent-soft:#edf5fa;--shadow:0 18px 55px rgba(36,54,70,.10)}
+    html[data-theme="dark"]{color-scheme:dark;--bg:#111820;--sidebar:#131c26;--panel:#18232e;--raised:#202e3a;--line:#2b3a47;--text:#edf3f7;--muted:#b0bec9;--soft:#8999a7;--accent:#79b9dc;--accent-hover:#9acceb;--accent-soft:#1a2d39;--shadow:0 18px 55px rgba(0,0,0,.28)}
     *{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(ellipse at 65% -20%,rgba(80,145,180,.1),transparent 42%),radial-gradient(ellipse at 5% 90%,rgba(105,145,180,.06),transparent 36%),var(--bg);font-family:"DM Sans",sans-serif}
     button,textarea{font:inherit}.app{display:flex;min-height:100vh}.sidebar{position:sticky;top:0;width:258px;height:100vh;flex:0 0 258px;display:flex;flex-direction:column;padding:22px 15px 16px;border-right:1px solid var(--line);background:var(--sidebar)}
     .brand{padding:0 8px 23px;font-family:Manrope,sans-serif;font-size:24px;font-weight:800;letter-spacing:-1px}.brand span{color:var(--accent)}.new-chat{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:11px;border:1px solid #c9dbe6;border-radius:12px;background:var(--accent-soft);color:var(--text);cursor:pointer}.new-chat:hover{border-color:var(--accent)}
     .side-label{margin:24px 8px 7px;color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px}.side-note{margin:0 8px;color:var(--soft);font-size:12px;line-height:1.55}.sidebar-bottom{margin-top:auto;padding:13px 8px 0;border-top:1px solid var(--line);color:var(--soft);font-size:11px;line-height:1.55}
     .main{display:flex;flex:1;min-width:0;flex-direction:column;min-height:100vh}.topbar{position:sticky;top:0;z-index:2;height:68px;display:flex;align-items:center;padding:0 24px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(16px)}
-    .top-brand{font-family:Manrope,sans-serif;font-size:15px;font-weight:800}.status{display:flex;align-items:center;gap:7px;margin-left:18px;color:var(--muted);font-size:12px}.status-dot{width:7px;height:7px;border-radius:50%;background:#36a269}.top-actions{margin-left:auto;display:flex;align-items:center;gap:8px}.secure{display:flex;align-items:center;gap:6px;color:var(--soft);font-size:11px}.theme-toggle{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--muted);cursor:pointer}
+    .top-brand{font-family:Manrope,sans-serif;font-size:15px;font-weight:800}.status{display:flex;align-items:center;gap:7px;margin-left:18px;color:var(--muted);font-size:12px}.status-dot{width:7px;height:7px;border-radius:50%;background:#36a269}.top-actions{margin-left:auto}.theme-toggle{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--muted);cursor:pointer}
     .content{width:min(820px,100%);margin:0 auto;padding:35px 24px 12px;display:flex;flex:1;flex-direction:column}.welcome{margin:auto 0;padding:10px 0 26px;text-align:center}.welcome-mark{width:46px;height:46px;margin:0 auto 17px;display:grid;place-items:center;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:var(--shadow);font-family:Manrope,sans-serif;font-size:20px;font-weight:800;color:var(--accent)}.welcome-eyebrow{color:var(--accent);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.4px}.welcome h1{margin:8px 0 10px;font-family:Manrope,sans-serif;font-size:44px;line-height:1.06;letter-spacing:-2px}.accent-text{color:var(--accent)}.welcome-copy{max-width:480px;margin:0 auto;color:var(--muted);line-height:1.65}
-    .conversation{display:none;flex-direction:column;gap:25px;padding:14px 0 28px}.conversation.active{display:flex}.message{display:flex;align-items:flex-start;gap:13px}.message-body{min-width:0;max-width:760px}.message-name{margin:1px 0 6px;font-size:12px;font-weight:800}.message-text{color:var(--text);font-size:14.5px;line-height:1.7;white-space:normal}.message-text p{margin:0 0 10px}.message-text p:last-child{margin-bottom:0}.message.error .message-text{color:var(--error)}.avatar{width:28px;height:28px;flex:0 0 28px;display:grid;place-items:center;border:1px solid var(--line);border-radius:9px;background:var(--panel);font-family:Manrope,sans-serif;font-size:12px;font-weight:800;color:var(--accent)}
+    .conversation{display:none;flex-direction:column;gap:25px;padding:14px 0 28px}.conversation.active{display:flex}.message{display:flex;align-items:flex-start;gap:13px}.message-body{min-width:0;max-width:760px}.message-name{margin:1px 0 6px;font-size:12px;font-weight:800}.message-text{color:var(--text);font-size:14.5px;line-height:1.7}.message-text p{margin:0 0 10px}.message-text p:last-child{margin-bottom:0}.avatar{width:28px;height:28px;flex:0 0 28px;display:grid;place-items:center;border:1px solid var(--line);border-radius:9px;background:var(--panel);font-family:Manrope,sans-serif;font-size:12px;font-weight:800;color:var(--accent)}
     .composer-wrap{position:sticky;bottom:0;padding:12px 0 8px;background:linear-gradient(transparent,var(--bg) 24%)}.composer{display:flex;align-items:flex-end;gap:8px;padding:8px 8px 8px 14px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--shadow)}.composer:focus-within{border-color:var(--accent)}textarea{width:100%;min-height:38px;max-height:160px;resize:none;border:0;outline:0;background:transparent;color:var(--text);line-height:38px}.send{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:0;border-radius:11px;background:var(--accent);color:#fff;cursor:pointer}.send:disabled{opacity:.45;cursor:not-allowed}.hint{text-align:center;margin:8px 0 0;color:var(--soft);font-size:10.5px}.footer{text-align:center;margin-top:5px;color:var(--soft);font-size:9.5px}
     .code-card{overflow:hidden;margin:13px 0 4px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.code-toolbar{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--line)}.code-language{color:var(--muted);font-size:11px}.code-actions{display:flex;gap:6px}.code-action{border:1px solid var(--line);border-radius:7px;background:var(--raised);color:var(--text);padding:5px 8px;font-size:10.5px;cursor:pointer}.code-card pre{margin:0;overflow:auto;padding:14px;color:var(--text);font-size:12.5px;line-height:1.55}.code-card code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
     .typing{display:flex;align-items:center;gap:5px;height:25px}.typing i{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 1s infinite ease-in-out}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}@keyframes pulse{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
-    @media(max-width:720px){.sidebar{display:none}.topbar{height:60px;padding:0 17px}.status{margin-left:auto;font-size:11px}.secure span{display:none}.content{padding:24px 14px 8px}.welcome h1{font-size:34px}.welcome-copy{font-size:14px}}
+    @media(max-width:720px){.sidebar{display:none}.topbar{height:60px;padding:0 17px}.status{margin-left:auto;font-size:11px}.content{padding:24px 14px 8px}.welcome h1{font-size:34px}.welcome-copy{font-size:14px}}
   </style>
 </head>
 <body>
   <div class="app">
-    <aside class="sidebar" aria-label="Sidebar">
-      <div class="brand">Paul<span> AI</span></div>
-      <button class="new-chat" id="newChat" type="button">＋ <span>New chat</span></button>
-      <div class="side-label">Your assistant</div>
-      <div class="side-note">Ask questions, brainstorm ideas, or get help with something you're working on.</div>
-      <div class="sidebar-bottom"><strong>Paul AI</strong><br>Your conversations stay in this browser session.</div>
-    </aside>
+    <aside class="sidebar" aria-label="Sidebar"><div class="brand">Paul<span> AI</span></div><button class="new-chat" id="newChat" type="button">＋ <span>New chat</span></button><div class="side-label">Your assistant</div><div class="side-note">Ask questions, brainstorm ideas, or get help with something you're working on.</div><div class="sidebar-bottom"><strong>Paul AI</strong><br>Your conversations stay in this browser session.</div></aside>
     <main class="main">
-      <header class="topbar">
-        <div class="top-brand">Paul AI</div>
-        <div class="status"><span class="status-dot"></span>AI assistant</div>
-        <div class="top-actions">
-          <div class="secure"><span>Cloudflare AI</span></div>
-          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">☾</button>
-        </div>
-      </header>
+      <header class="topbar"><div class="top-brand">Paul AI</div><div class="status"><span class="status-dot"></span>AI assistant</div><div class="top-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">☾</button></div></header>
       <section class="content" aria-label="Chat">
         <div class="welcome" id="welcome"><div class="welcome-mark" aria-hidden="true">P</div><div class="welcome-eyebrow">Here to help</div><h1>What can I help<br><span class="accent-text">you with?</span></h1><p class="welcome-copy">Ask anything, explore an idea, or get a hand with your next big thing.</p></div>
         <div class="conversation" id="conversation" aria-live="polite"></div>
-        <div class="composer-wrap">
-          <form class="composer" id="form"><textarea id="prompt" rows="1" placeholder="Message Paul..." aria-label="Write a message" maxlength="10000"></textarea><button class="send" id="send" type="submit" aria-label="Send message">➤</button></form>
-          <p class="hint">AI can make mistakes. Check important information.</p><div class="footer">Made for curious minds · Paul AI</div>
-        </div>
+        <div class="composer-wrap"><form class="composer" id="form"><textarea id="prompt" rows="1" placeholder="Message Paul..." aria-label="Write a message" maxlength="10000"></textarea><button class="send" id="send" type="submit" aria-label="Send message">➤</button></form><p class="hint">AI can make mistakes. Check important information.</p><div class="footer">Made for curious minds · Paul AI</div></div>
       </section>
     </main>
   </div>
   <script>
     const WORKER_URL="https://autumn-dawn-116a.mirs212.workers.dev/";
     const form=document.getElementById("form"),promptInput=document.getElementById("prompt"),sendButton=document.getElementById("send"),welcome=document.getElementById("welcome"),conversation=document.getElementById("conversation"),themeToggle=document.getElementById("themeToggle");
-
     function setTheme(theme){document.documentElement.dataset.theme=theme;themeToggle.textContent=theme==="dark"?"☀":"☾";themeToggle.setAttribute("aria-label",`Switch to ${theme==="dark"?"light":"dark"} mode`);themeToggle.title=`Switch to ${theme==="dark"?"light":"dark"} mode`;try{localStorage.setItem("paulai-theme",theme)}catch{}}
-    try{setTheme(localStorage.getItem("paulai-theme")||"light")}catch{setTheme("light")}
-    themeToggle.addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
-
-    function addMessage(role,text,isError=false){
-      const message=document.createElement("article");message.className=`message${isError?" error":""}`;
-      if(role==="assistant")message.innerHTML='<span class="avatar">P</span>';
-      const body=document.createElement("div");body.className="message-body";
-      body.insertAdjacentHTML("afterbegin",`<div class="message-name">${role==="assistant"?"Paul":"You"}</div>`);
-      const textContainer=document.createElement("div");textContainer.className="message-text";
-      if(role==="assistant")renderAssistantText(textContainer,text);else textContainer.textContent=text;
-      body.append(textContainer);message.append(body);conversation.append(message);return message;
-    }
-
-    function renderAssistantText(container,text){
-      const fence=/```([^
-`]*)\n([\s\S]*?)```/g;let cursor=0,match;
-      while((match=fence.exec(text))!==null){if(match.index>cursor)appendMarkdown(container,text.slice(cursor,match.index));appendCodeBlock(container,match[2].replace(/\n$/,""),match[1].trim());cursor=fence.lastIndex}
-      if(cursor<text.length)appendMarkdown(container,text.slice(cursor));
-    }
-
-    function appendMarkdown(container,source){
-      const lines=source.replace(/\r/g,"").split("\n");let i=0;
-      while(i<lines.length){const line=lines[i];if(!line.trim()){i++;continue}const heading=line.match(/^(#{1,3})\s+(.+)$/);if(heading){const el=document.createElement(`h${heading[1].length+1}`);appendInline(el,heading[2]);container.append(el);i++;continue}const bullet=line.match(/^[-*]\s+(.+)$/);if(bullet){const list=document.createElement("ul");do{const item=line.match(/^[-*]\s+(.+)$/);if(!item)break;const li=document.createElement("li");appendInline(li,item[1]);list.append(li);i++}while(i<lines.length&&(line=lines[i])&&/^[-*]\s+/.test(line));container.append(list);continue}const paragraph=document.createElement("p");paragraph.append(document.createTextNode(line));i++;while(i<lines.length&&lines[i].trim()&&!/^(#{1,3})\s|^[-*]\s/.test(lines[i])){paragraph.append(document.createElement("br"),document.createTextNode(lines[i]));i++}appendInline(paragraph,paragraph.textContent);container.append(paragraph)}
-    }
-
-    function appendInline(parent,text){
-      const pattern=/( )/g;
-    }
-
-    function appendCodeBlock(container,code,language){
-      const card=document.createElement("section");card.className="code-card";
-      const toolbar=document.createElement("div");toolbar.className="code-toolbar";
-      const label=document.createElement("span");label.className="code-language";label.textContent=language||"code";
-      const actions=document.createElement("div");actions.className="code-actions";
-      const copy=document.createElement("button");copy.className="code-action";copy.type="button";copy.textContent="Copy";
-      copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(code);copy.textContent="Copied";setTimeout(()=>copy.textContent="Copy",1400)}catch{copy.textContent="Copy unavailable"}});
-      actions.append(copy);toolbar.append(label,actions);
-      const pre=document.createElement("pre"),codeEl=document.createElement("code");codeEl.textContent=code;pre.append(codeEl);card.append(toolbar,pre);container.append(card);
-    }
-
+    try{setTheme(localStorage.getItem("paulai-theme")||"light")}catch{setTheme("light")};themeToggle.addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+    function addMessage(role,text,isError=false){const message=document.createElement("article");message.className="message";if(role==="assistant")message.innerHTML='<span class="avatar">P</span>';const body=document.createElement("div");body.className="message-body";body.innerHTML=`<div class="message-name">${role==="assistant"?"Paul":"You"}</div>`;const textContainer=document.createElement("div");textContainer.className="message-text";if(role==="assistant")renderAssistantText(textContainer,text);else textContainer.textContent=text;body.append(textContainer);message.append(body);conversation.append(message);return message}
+    function renderAssistantText(container,text){const fence=/```([^\n`]*)\n([\s\S]*?)```/g;let cursor=0,match;while((match=fence.exec(text))!==null){if(match.index>cursor)appendMarkdown(container,text.slice(cursor,match.index));appendCodeBlock(container,match[2].replace(/\n$/,""),match[1].trim());cursor=fence.lastIndex}if(cursor<text.length)appendMarkdown(container,text.slice(cursor))}
+    function appendMarkdown(container,source){const lines=source.replace(/\r/g,"").split("\n");let i=0;while(i<lines.length){const line=lines[i];if(!line.trim()){i++;continue}const heading=line.match(/^(#{1,3})\s+(.+)$/);if(heading){const el=document.createElement(`h${heading[1].length+1}`);el.textContent=heading[2];container.append(el);i++;continue}const bullet=line.match(/^[-*]\s+(.+)$/);if(bullet){const list=document.createElement("ul");do{const item=line.match(/^[-*]\s+(.+)$/);if(!item)break;const li=document.createElement("li");li.textContent=item[1];list.append(li);i++}while(i<lines.length&&(line=lines[i])&&/^[-*]\s+/.test(line));container.append(list);continue}const paragraph=document.createElement("p");paragraph.textContent=line;i++;while(i<lines.length&&lines[i].trim()&&!/^(#{1,3})\s|^[-*]\s/.test(lines[i])){paragraph.append(document.createElement("br"),document.createTextNode(lines[i]));i++}container.append(paragraph)}}
+    function appendCodeBlock(container,code,language){const card=document.createElement("section");card.className="code-card";const toolbar=document.createElement("div");toolbar.className="code-toolbar";const label=document.createElement("span");label.className="code-language";label.textContent=language||"code";const actions=document.createElement("div");actions.className="code-actions";const copy=document.createElement("button");copy.className="code-action";copy.type="button";copy.textContent="Copy";copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(code);copy.textContent="Copied";setTimeout(()=>copy.textContent="Copy",1400)}catch{copy.textContent="Copy unavailable"}});actions.append(copy);toolbar.append(label,actions);const pre=document.createElement("pre"),codeEl=document.createElement("code");codeEl.textContent=code;pre.append(codeEl);card.append(toolbar,pre);container.append(card)}
     function addTyping(){const message=document.createElement("article");message.className="message";message.innerHTML='<span class="avatar">P</span>';const body=document.createElement("div");body.className="message-body";body.innerHTML='<div class="message-name">Paul</div><div class="typing" aria-label="Paul is thinking"><i></i><i></i><i></i></div>';message.append(body);conversation.append(message);return message}
     function isNameQuestion(text){return /\b(what(?:'s| is) your name|who are you|what should i call you|what do i call you|tell me your name)\b/i.test(text)}
-
-    async function sendPrompt(value){
-      const text=value.trim();if(!text||sendButton.disabled)return;
-      welcome.hidden=true;conversation.classList.add("active");addMessage("user",text);promptInput.value="";promptInput.style.height="auto";sendButton.disabled=true;
-      if(isNameQuestion(text)){addMessage("assistant","My name is Paul.");sendButton.disabled=false;promptInput.focus();return}
-
-      const typing=addTyping();conversation.scrollIntoView({behavior:"smooth",block:"end"});
-      try{
-        const response=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:`You are Paul, a helpful AI assistant. If asked your name, say your name is Paul. Reply clearly and format answers with Markdown when useful.\n\nUser message: ${text}`})});
-        const responseText=await response.text();let data;
-        try{data=responseText?JSON.parse(responseText):{}}catch{data={}}
-        if(!response.ok){const detail=typeof data.error==="string"?data.error:data.error?.message||responseText||"No error details were returned.";throw new Error(`HTTP ${response.status}: ${detail}`)}
-        const answer=data.candidates?.[0]?.content?.parts?.map(part=>part.text||"").filter(Boolean).join("\n");
-        if(!answer)throw new Error("The Worker returned HTTP 200 but no answer text.");
-        typing.remove();addMessage("assistant",answer);
-      }catch(error){typing.remove();const detail=error instanceof Error?error.message:String(error);addMessage("assistant",`Request failed: ${detail}`,true)}
-      finally{sendButton.disabled=false;promptInput.focus();conversation.scrollTo({top:conversation.scrollHeight,behavior:"smooth"})}
-    }
-
-    form.addEventListener("submit",event=>{event.preventEvent();sendPrompt(promptInput.value)});
-    promptInput.addEventListener("input",()=>{promptInput.style.height="auto";promptInput.style.height=`${Math.min(promptInput.scrollHeight,160)}px`});
-    promptInput.addEventListener("keydown",event=>{if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();form.requestSubmit()}});
-    document.getElementById("newChat").addEventListener("click",()=>{conversation.replaceChildren();conversation.classList.remove("active");welcome.hidden=false;promptInput.value="";promptInput.focus()});
+    function isQuotaError(response,data){const details=typeof data?.error==="string"?data.error:data?.error?.message||data?.message||"";return response.status===429||/quota|rate.?limit|resource_exhausted|too many requests|daily limit/i.test(details)}
+    async function sendPrompt(value){const text=value.trim();if(!text||sendButton.disabled)return;welcome.hidden=true;conversation.classList.add("active");addMessage("user",text);promptInput.value="";promptInput.style.height="auto";sendButton.disabled=true;if(isNameQuestion(text)){addMessage("assistant","My name is Paul.");sendButton.disabled=false;promptInput.focus();return}const typing=addTyping();conversation.scrollIntoView({behavior:"smooth",block:"end"});try{const response=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:`You are Paul, a helpful AI assistant. If asked your name, say your name is Paul. Do not mention any model or service provider. Reply clearly and format answers with Markdown when useful.\n\nUser message: ${text}`})});let data;try{data=await response.json()}catch{data={}}typing.remove();if(!response.ok){if(isQuotaError(response,data)){addMessage("assistant","I’m sorry, I’ve reached my message limit for now. Please try again a little later.",true)}else{addMessage("assistant","I couldn’t complete that just now. Please try again in a moment.",true)}}else{const answer=data.candidates?.[0]?.content?.parts?.map(part=>part.text||"").filter(Boolean).join("\n")||"I didn't receive a text response. Please try again.";addMessage("assistant",answer)}}catch{typing.remove();addMessage("assistant","I couldn’t connect just now. Please check your connection and try again.",true)}finally{sendButton.disabled=false;promptInput.focus();conversation.scrollTo({top:conversation.scrollHeight,behavior:"smooth"})}}
+    form.addEventListener("submit",event=>{event.preventDefault();sendPrompt(promptInput.value)});promptInput.addEventListener("input",()=>{promptInput.style.height="auto";promptInput.style.height=`${Math.min(promptInput.scrollHeight,160)}px`});promptInput.addEventListener("keydown",event=>{if(event.key=== "Enter"&&!event.shiftKey){event.preventDefault();form.requestSubmit()}});document.getElementById("newChat").addEventListener("click",()=>{conversation.replaceChildren();conversation.classList.remove("active");welcome.hidden=false;promptInput.value="";promptInput.focus()});
   </script>
 </body>
 </html>
